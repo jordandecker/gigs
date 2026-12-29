@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gigs Near La Mesa</title>
+<style>
+  :root {
+    --bg: #14110f; --panel: #1d1916; --line: #2e2823; --text: #f1e9df; --dim: #a39788;
+    --amber: #f2b441; --amber-soft: rgba(242, 180, 65, .12); --link: #8fc7ff; --chip: #2a2420;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header.top { max-width: 1060px; margin: 0 auto; padding: 28px 20px 8px; }
+  h1 { margin: 0; font-size: 30px; letter-spacing: -.02em; }
+  .sub { color: var(--dim); margin-top: 4px; font-size: 14px; }
+  .controls { position: sticky; top: 0; z-index: 5; background: rgba(20, 17, 15, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .controls .in { max-width: 1060px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  label.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; user-select: none; }
+  label.check input { width: 18px; height: 18px; accent-color: var(--amber); }
+  select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; }
+  .count { color: var(--dim); margin-left: auto; font-size: 13px; }
+  main { max-width: 1060px; margin: 0 auto; padding: 0 20px 80px; }
+  .day { margin-top: 30px; }
+  .day h2 { margin: 0 0 8px; display: flex; align-items: baseline; gap: 12px; font-size: 26px; text-transform: uppercase; letter-spacing: .04em; }
+  .day h2 .date { font-size: 14px; color: var(--dim); text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .day h2 .today { font-size: 11px; background: var(--amber); color: #201704; padding: 2px 8px; border-radius: 99px; letter-spacing: .06em; align-self: center; }
+  .head, .row { display: grid; grid-template-columns: 76px minmax(0, 2.4fr) minmax(0, 1.2fr) 76px 96px 110px; gap: 14px; align-items: center; }
+  .head { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+  .row { padding: 10px 12px; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
+  .row:hover { background: var(--panel); }
+  .row.followed { border-left-color: var(--amber); background: var(--amber-soft); }
+  .row.past { opacity: .45; }
+  .flyer { width: 76px; height: 76px; border-radius: 8px; object-fit: cover; background: var(--chip); display: block; cursor: zoom-in; border: 0; padding: 0; }
+  .noflyer { width: 76px; height: 76px; border-radius: 8px; background: var(--chip); display: grid; place-items: center; color: var(--dim); font-size: 26px; }
+  .artist { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+  .venue { color: var(--dim); font-size: 13px; margin-top: 2px; }
+  .note { color: var(--dim); font-size: 12.5px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; color: var(--amber); letter-spacing: .03em; margin-bottom: 2px; }
+  .chip { display: inline-block; background: var(--chip); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; font-size: 12.5px; margin: 2px 4px 2px 0; }
+  .unknown { color: var(--dim); font-size: 13px; }
+  .time { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .drive { font-variant-numeric: tabular-nums; }
+  .drive b { font-size: 15px; }
+  .drive small { display: block; color: var(--dim); font-size: 11.5px; }
+  .drive.live small { color: #7fd493; }
+  .btn { display: inline-block; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .btn:hover { border-color: var(--link); text-decoration: none; }
+  .empty { color: var(--dim); padding: 40px 0; text-align: center; }
+  footer { max-width: 1060px; margin: 0 auto; padding: 0 20px 40px; color: var(--dim); font-size: 12.5px; }
+  footer button { background: none; border: 0; color: var(--link); font: inherit; cursor: pointer; padding: 0; }
+  dialog { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; }
+  dialog::backdrop { background: rgba(0, 0, 0, .85); }
+  dialog iframe { width: min(420px, 94vw); height: min(640px, 90vh); border: 0; border-radius: 10px; background: #fff; display: block; }
+  .igflyer { border: 1px dashed var(--line); cursor: zoom-in; font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--amber); }
+  dialog img { max-width: 94vw; max-height: 94vh; border-radius: 10px; display: block; cursor: zoom-out; }
+  @media (max-width: 760px) {
+    .head { display: none; }
+    .row { grid-template-columns: 76px minmax(0, 1fr); grid-template-areas: "f who" "f meta" "f link"; row-gap: 4px; align-items: start; }
+    .row > .c-flyer { grid-area: f; }
+    .row > .c-who { grid-area: who; }
+    .row > .c-genre, .row > .c-time, .row > .c-drive { display: inline; }
+    .row > .c-link { grid-area: link; margin-top: 4px; }
+    .meta-m { grid-area: meta; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 13.5px; }
+    .row > .c-genre, .row > .c-time, .row > .c-drive { display: none; }
+    .drive small { display: inline; margin-left: 4px; }
+    .day h2 { font-size: 22px; }
+  }
+  @media (min-width: 761px) { .meta-m { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Gigs Near La Mesa</h1>
+  <div class="sub" id="sub"></div>
+</header>
+<div class="controls"><div class="in">
+  <label class="check"><input type="checkbox" id="onlyFollowed"> Only people I follow</label>
+  <select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+  <span class="count" id="count"></span>
+</div></div>
+<main id="list"></main>
+<footer>
+  <span id="trafficNote"></span>
+  <button id="trafficBtn" type="button"></button>
+</footer>
+<dialog id="lightbox"><img alt=""></dialog>
+
+<script src="data/gigs.js"></script>
+<script>
+(() => {
+  const D = window.GIGS || { gigs: [], origin: {} };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const pad = n => String(n).padStart(2, '0');
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const nowHM = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
+  const tomorrowStr = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}`;
+
+  const gigs = D.gigs.filter(g => g.date >= todayStr);
+  const live = {}; // gig id -> live minutes
+
+  // Genre dropdown from what is actually listed.
+  const genres = [...new Set(gigs.flatMap(g => (g.genre || '').split(',').map(s => s.trim()).filter(Boolean)))].sort();
+  $('#genre').insertAdjacentHTML('beforeend', genres.map(g => `<option>${esc(g)}</option>`).join(''));
+
+  const state = { followed: localStorage.getItem('gigs.onlyFollowed') === '1', genre: '' };
+  $('#onlyFollowed').checked = state.followed;
+
+  const BADGE = { artist: '★ You follow', series: '★ Series you follow' };
+  const linkLabel = g => g.source === 'Instagram' ? 'Instagram ↗' : g.source === 'San Diego Reader' ? 'Reader ↗' : 'Details ↗';
+  const mapsUrl = g => `https://www.google.com/maps/dir/?api=1&origin=${D.origin.lat},${D.origin.lon}&destination=${encodeURIComponent(g.address || g.venue + ', San Diego, CA')}&travelmode=driving`;
+
+  function driveHtml(g) {
+    const m = live[g.id];
+    return `<a class="drive ${m != null ? 'live' : ''}" href="${mapsUrl(g)}" target="_blank" rel="noopener" title="Open directions in Google Maps">
+      <b>${m != null ? m : g.minutes} min</b><small>${m != null ? 'live traffic' : 'typical'}</small></a>`;
+  }
+
+  function render() {
+    const shown = gigs.filter(g => (!state.followed || g.followed) && (!state.genre || (g.genre || '').split(',').map(s => s.trim()).includes(state.genre)));
+    // Day first, then shortest drive first (live traffic time when we have it).
+    const mins = g => live[g.id] != null ? live[g.id] : g.minutes;
+    shown.sort((a, b) => a.date.localeCompare(b.date) || mins(a) - mins(b) || (a.time || '99').localeCompare(b.time || '99') || a.artist.localeCompare(b.artist));
+    const byDay = new Map();
+    for (const g of shown) { if (!byDay.has(g.date)) byDay.set(g.date, []); byDay.get(g.date).push(g); }
+    let html = '';
+    for (const [date, rows] of byDay) {
+      const [y, mo, d] = date.split('-').map(Number);
+      const dt = new Date(y, mo - 1, d);
+      const tag = date === todayStr ? '<span class="today">TODAY</span>' : date === tomorrowStr ? '<span class="today">TOMORROW</span>' : '';
+      html += `<section class="day"><h2>${DAYS[dt.getDay()]} <span class="date">${MONTHS[mo - 1]} ${d} · ${rows.length} show${rows.length === 1 ? '' : 's'}</span>${tag}</h2>
+        <div class="head"><div>Flyer</div><div>Who &amp; where</div><div>Genre</div><div>Time</div><div>Drive</div><div>Link</div></div>`;
+      for (const g of rows) {
+        const past = date === todayStr && g.time && g.time < nowHM && Number(g.time.slice(0, 2)) + 3 < now.getHours();
+        const genre = g.genre ? g.genre.split(',').map(s => `<span class="chip">${esc(s.trim())}</span>`).join('') : '<span class="unknown">Not listed</span>';
+        const flyer = g.flyer
+          ? `<button class="flyer" style="background:none" data-full="${esc(g.flyerFull || g.flyer)}"><img class="flyer" src="${esc(g.flyer)}" alt="Flyer for ${esc(g.artist)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML='<div class=&quot;noflyer&quot;>♪</div>'"></button>`
+          : g.igCode ? `<button class="noflyer igflyer" data-ig="${esc(g.igCode)}" title="Show the Instagram post">View<br>flyer</button>`
+          : '<div class="noflyer">♪</div>';
+        const time = g.timeLabel || '<span class="unknown">See link</span>';
+        html += `<div class="row ${g.followed ? 'followed' : ''} ${past ? 'past' : ''}">
+          <div class="c-flyer">${flyer}</div>
+          <div class="c-who">${g.followed ? `<div class="badge">${BADGE[g.followed] || '★ You follow'}</div>` : ''}
+            <div class="artist">${esc(g.artist)}</div>
+            <div class="venue">${esc(g.venue)}${g.followedVenue ? ' · venue you follow' : ''}</div>
+            ${g.note ? `<div class="note">${esc(g.note)}</div>` : ''}</div>
+          <div class="c-genre">${genre}</div>
+          <div class="c-time time">${time}</div>
+          <div class="c-drive">${driveHtml(g)}</div>
+          <div class="meta-m"><span class="time">${time}</span><span>${driveHtml(g)}</span><span>${genre}</span></div>
+          <div class="c-link"><a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${linkLabel(g)}</a></div>
+        </div>`;
+      }
+      html += '</section>';
+    }
+    $('#list').innerHTML = html || '<div class="empty">No shows match. Uncheck the filter to see everything.</div>';
+    $('#count').textContent = `${shown.length} of ${gigs.length} shows`;
+  }
+
+  const gen = D.generated ? new Date(D.generated) : null;
+  $('#sub').textContent = `Live music within about ${D.maxMinutes} minutes of ${D.origin.label}` + (gen ? ` · updated ${DAYS[gen.getDay()].slice(0, 3)} ${MONTHS[gen.getMonth()]} ${gen.getDate()}, ${gen.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : '');
+
+  $('#onlyFollowed').addEventListener('change', e => { state.followed = e.target.checked; localStorage.setItem('gigs.onlyFollowed', state.followed ? '1' : '0'); render(); });
+  $('#genre').addEventListener('change', e => { state.genre = e.target.value; render(); });
+  $('#list').addEventListener('click', e => {
+    const ig = e.target.closest('button.igflyer');
+    if (ig) { $('#lightbox').innerHTML = `<iframe src="https://www.instagram.com/p/${ig.dataset.ig}/embed/" title="Instagram post"></iframe>`; $('#lightbox').showModal(); return; }
+    const b = e.target.closest('button.flyer'); if (!b) return;
+    $('#lightbox').innerHTML = '<img alt="">'; $('#lightbox img').src = b.dataset.full; $('#lightbox').showModal();
+  });
+  $('#lightbox').addEventListener('click', () => $('#lightbox').close());
+
+  // Live traffic (optional): needs a free TomTom key, kept in this browser only.
+  const KEY = 'gigs.tomtomKey';
+  function trafficUi() {
+    const k = localStorage.getItem(KEY);
+    $('#trafficNote').textContent = k ? 'Drive times use live traffic where marked. ' : 'Drive times are typical, without traffic. Tap a time for live directions. ';
+    $('#trafficBtn').textContent = k ? 'Remove traffic key' : 'Turn on live traffic';
+  }
+  $('#trafficBtn').addEventListener('click', () => {
+    if (localStorage.getItem(KEY)) localStorage.removeItem(KEY);
+    else { const k = prompt('Paste a TomTom API key (free at developer.tomtom.com). It stays in this browser.'); if (k) localStorage.setItem(KEY, k.trim()); }
+    trafficUi(); loadTraffic();
+  });
+  async function loadTraffic() {
+    const k = localStorage.getItem(KEY); if (!k) { for (const id in live) delete live[id]; render(); return; }
+    const spots = new Map();
+    for (const g of gigs) if (g.lat != null) { const s = `${g.lat},${g.lon}`; if (!spots.has(s)) spots.set(s, []); spots.get(s).push(g.id); }
+    const cache = JSON.parse(sessionStorage.getItem('gigs.traffic') || '{}');
+    const fresh = t => t && Date.now() - t.at < 10 * 60 * 1000;
+    const queue = [...spots.keys()];
+    async function worker() {
+      while (queue.length) {
+        const s = queue.shift();
+        if (!fresh(cache[s])) {
+          try {
+            const r = await fetch(`https://api.tomtom.com/routing/1/calculateRoute/${D.origin.lat},${D.origin.lon}:${s}/json?traffic=true&travelMode=car&key=${encodeURIComponent(k)}`);
+            if (!r.ok) continue;
+            const j = await r.json();
+            cache[s] = { at: Date.now(), min: Math.round(j.routes[0].summary.travelTimeInSeconds / 60) };
+          } catch { continue; }
+          await new Promise(r => setTimeout(r, 250));
+        }
+        for (const id of spots.get(s)) live[id] = cache[s].min;
+      }
+    }
+    await Promise.all([worker(), worker(), worker()]);
+    sessionStorage.setItem('gigs.traffic', JSON.stringify(cache));
+    render();
+  }
+
+  render(); trafficUi(); loadTraffic();
+})();
+</script>
+</body>
+</html>
